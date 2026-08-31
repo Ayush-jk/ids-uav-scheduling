@@ -1,7 +1,7 @@
 # Reproducing these results
 
 Two tiers. Tier 1 takes seconds and needs nothing. Tier 2 needs a GPU, the
-dataset, and about six hours.
+dataset, and about eight to nine hours.
 
 ---
 
@@ -20,7 +20,7 @@ experimental output.
 
 ---
 
-## Tier 2 — full experimental pipeline (GPU, ~6 hours)
+## Tier 2 — full experimental pipeline (GPU, ~8–9 hours)
 
 ### Prerequisites
 
@@ -69,11 +69,12 @@ tolerances widen after skipped frames.
 | 1 | `01_dcnv2_build_test.ipynb` | working DCNv2 | ~10 min |
 | 2 | `02_amot_dense_baseline.ipynb` | dense 44.1 / 61.5 | ~20 min |
 | 3 | `03_amot_gflops.ipynb` | 181.83 GFLOPs | ~5 min |
-| 4 | `04_emo_baseline_and_aggregation.ipynb` | `emo_frontier.json`, `agg_frontier.json` | ~3 h |
-| 5 | `05_ids_main.ipynb` | `ids_frontier.json`, significance | ~2.5 h |
-| 6 | `06_frontier_analysis.ipynb` | all figures | ~1 min |
+| 4 | `04_emo_baseline.ipynb` | `emo_frontier.json`, `agg_frontier.json` (last-detected EMO + aggregation study) | ~3 h |
+| 5 | `05_emo_faithful_baseline.ipynb` | `emo_faithful_frontier.json` (EMO at its own consecutive reference, `k=4` and `k=3`) | ~2.5 h |
+| 6 | `06_ids_main.ipynb` | `ids_frontier.json`, per-sequence significance | ~2.5 h |
+| 7 | `07_frontier_analysis.ipynb` | all figures | ~1 min |
 
-Roughly six hours of GPU time in total.
+Roughly eight to nine hours of GPU time in total.
 
 ### Things that will bite you
 
@@ -123,7 +124,10 @@ python scripts/reproduce_figures.py      # regenerate figures and tables
 - **Model training.** The published `visdrone.pth` weights were used; no
   training was performed. Training data preparation and the training run are
   therefore out of scope here.
-- **Raw per-sequence predictions.** The 619 per-sequence `.txt` files total
-  ~381 MB and are not committed. Their `.stats.json` sidecars *are* included
-  in `results/per_sequence_stats/`, so detector-call fractions can be
-  verified without them.
+- **Raw per-sequence predictions.** The 663 per-sequence `.txt` files total
+  ~381 MB and are not committed — only their `.stats.json` sidecars are, in
+  `results/per_sequence_stats/`. So **detector-call fractions can be verified
+  from the repository, but per-sequence MOTA/IDF1 cannot**. Consequently the
+  per-sequence significance tests (notebook 06) reproduce only through the full
+  Tier-2 pipeline; the frontier figures and tables (`reproduce_figures.py`)
+  reproduce from the committed JSONs without them.

@@ -48,9 +48,10 @@ a compiled extension from FUSE is unreliable.
 |---|---|
 | DCNv2 build + correctness suite | ~10 min |
 | One operating point (17 sequences, 6,635 frames) | 15–20 min |
+| EMO last-detected sweep (5 points) | ~1 h 30 min |
+| EMO aggregation study (min/p10/p25) | ~1 h 30 min |
+| EMO faithful sweep (`k=4` + `k=3`, notebook 05) | ~2 h 30 min |
 | IDS full sweep (6 points) | ~1 h 35 min |
-| EMO sweep (5 points) | ~1 h 30 min |
-| NCC aggregation sweep (6 points) | ~1 h 30 min |
 | `reproduce_figures.py` | seconds, CPU only |
 
 Timing scales with detector budget: a 76% run takes noticeably longer than a
