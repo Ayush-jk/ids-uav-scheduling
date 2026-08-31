@@ -1,0 +1,22 @@
+# Tier 1 -- regenerating figures and tables from committed JSONs.
+# This is all that scripts/reproduce_figures.py needs.
+numpy>=1.24
+matplotlib>=3.7
+scipy>=1.10
+
+# Tier 2 -- running the experiments. Versions below are what the reported
+# results were produced with (Colab, Python 3.13, CUDA 12.8). AMOT's own
+# README targets torch 1.11 / CUDA 11.4; see ENVIRONMENT.md for the DCNv2
+# source patch required to build across that gap.
+#
+# torch==2.11.0
+# torchvision
+# opencv-python>=4.8
+# motmetrics>=1.4
+# tqdm
+# thop            # FLOPs profiling; undercounts DCNv2 without the hook in notebook 03
+# nbformat        # notebooks 05/06 exec helper functions out of earlier notebooks
+#
+# Not installable via pip:
+#   DCNv2   -- compiled from source, see notebooks/01_dcnv2_build_test.ipynb
+#   AMOT    -- https://github.com/ydhcg-BoBo/AMOT

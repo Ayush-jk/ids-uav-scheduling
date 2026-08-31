@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Ayush Pathak
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTE ON THIRD-PARTY WORK
+
+This licence covers only the original code in this repository: the scheduler
+in ids/, the scripts in scripts/, and the notebooks in notebooks/.
+
+It does NOT cover:
+
+  * AMOT (https://github.com/ydhcg-BoBo/AMOT) -- not redistributed here;
+    patches/ contains only diffs against their source.
+  * EMO (https://github.com/git-disl/EMO) -- the NCC signal, crop protocol
+    and filter constants are reimplemented from their published description
+    and released code.
+  * VisDrone2019-MOT -- subject to the dataset's own terms.
+
+CHECK THE LICENCES OF AMOT AND EMO BEFORE REDISTRIBUTING ANYTHING DERIVED
+FROM THEIR SOURCE. This MIT grant cannot and does not relicense their work.

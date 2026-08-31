@@ -1,0 +1,35 @@
+# datasets
+VisDrone2019-MOT-*/
+*.zip
+data/
+datasets/
+
+# model weights (exceed GitHub's 100 MB limit; not ours to redistribute)
+*.pth
+*.pt
+*.weights
+
+# DCNv2 build artifacts -- must be rebuilt per environment
+DCNv2/
+*.so
+*.egg-info/
+**/__pycache__/
+*.pyc
+
+# Colab / runtime scratch
+content/
+gated_eval/
+exp/
+.ipynb_checkpoints/
+
+# raw per-sequence predictions (~381 MB); .stats.json sidecars ARE committed
+results/per_sequence/
+
+# duplicate downloads
+*\ (1)*
+*\ (2)*
+*copy*
+
+# OS
+.DS_Store
+Thumbs.db

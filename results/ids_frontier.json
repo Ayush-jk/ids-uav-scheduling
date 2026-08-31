@@ -1,0 +1,72 @@
+{
+  "ids_full_0.85": {
+    "MOTA": 43.9,
+    "IDF1": 61.1,
+    "detect_frac": 0.762,
+    "cfg": "ids_full",
+    "risk_thr": 0.85
+  },
+  "ids_full_1.1": {
+    "MOTA": 42.823228077206224,
+    "IDF1": 60.357673998012096,
+    "detect_frac": 0.5873398643556895,
+    "cfg": "ids_full",
+    "risk_thr": 1.1
+  },
+  "ids_full_1.4": {
+    "MOTA": 40.13033232128311,
+    "IDF1": 58.658703720376536,
+    "detect_frac": 0.5095704596834966,
+    "cfg": "ids_full",
+    "risk_thr": 1.4
+  },
+  "ids_full_1.8": {
+    "MOTA": 39.29876680881834,
+    "IDF1": 58.00608313619466,
+    "detect_frac": 0.5018839487565938,
+    "cfg": "ids_full",
+    "risk_thr": 1.8
+  },
+  "ids_full_2.3": {
+    "MOTA": 39.16416558128999,
+    "IDF1": 58.11416194017704,
+    "detect_frac": 0.49886963074604374,
+    "cfg": "ids_full",
+    "risk_thr": 2.3
+  },
+  "ids_full_3.0": {
+    "MOTA": 39.09141993404975,
+    "IDF1": 57.78607021318748,
+    "detect_frac": 0.47942727957799547,
+    "cfg": "ids_full",
+    "risk_thr": 3.0
+  },
+  "abl_drift_only_0.55": {
+    "MOTA": 44.06469570974922,
+    "IDF1": 61.146443903118374,
+    "detect_frac": 0.8854559155990958,
+    "cfg": "abl_drift_only",
+    "risk_thr": 0.55
+  },
+  "abl_no_crowd_0.55": {
+    "MOTA": 43.92181803133725,
+    "IDF1": 60.90346768475058,
+    "detect_frac": 0.8203466465712133,
+    "cfg": "abl_no_crowd",
+    "risk_thr": 0.55
+  },
+  "abl_drift_only_1.1": {
+    "MOTA": 43.72492562084271,
+    "IDF1": 60.317036773498565,
+    "detect_frac": 0.7308214016578749,
+    "cfg": "abl_drift_only",
+    "risk_thr": 1.1
+  },
+  "abl_no_crowd_1.1": {
+    "MOTA": 42.1053548637217,
+    "IDF1": 59.31759316843874,
+    "detect_frac": 0.5587038432554634,
+    "cfg": "abl_no_crowd",
+    "risk_thr": 1.1
+  }
+}

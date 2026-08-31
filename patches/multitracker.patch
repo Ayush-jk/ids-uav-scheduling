@@ -1,0 +1,115 @@
+--- /tmp/amot_upstream/src/lib/tracker/multitracker.py	2026-08-30 09:15:04.868369635 +0000
++++ /content/ids-uav-scheduling/patches/modified_upstream/multitracker.py	2026-08-30 09:15:03.713280504 +0000
+@@ -39,7 +39,7 @@
+         self.cls_id = cls_id
+ 
+         # wait activate
+-        self._tlwh = np.asarray(tlwh, dtype=np.float)
++        self._tlwh = np.asarray(tlwh, dtype=float)
+ 
+         self.kalman_filter = None
+         self.mean, self.covariance = None, None
+@@ -53,7 +53,7 @@
+         self.features = deque([], maxlen=buff_size)  # 指定了限制长度
+         self.alpha = 0.9
+ 
+-        self.curr_tlwh = np.asarray(tlwh, dtype=np.float)
++        self.curr_tlwh = np.asarray(tlwh, dtype=float)
+ 
+         self.tlwh_deque = deque([], maxlen=30)
+ 
+@@ -419,7 +419,7 @@
+ 
+         return results
+ 
+-    def update_tracking(self,im_blob, img_0):
++    def update_tracking(self,im_blob, img_0, gap=1):
+         """
+         :param im_blob:
+         :param img_0:
+@@ -542,7 +542,7 @@
+ 
+             ''' Step 2: First association, with embedding'''
+             dist_off = matching.reid_motion(track_pool_dict[cls_id], cls_detects, self.past_id_feature,
+-                                            self.past_reg, h_out, w_out, height, width)
++                                            self.past_reg, h_out, w_out, height, width, sigma_scale=gap)
+             dists = matching.embedding_distance(track_pool_dict[cls_id], cls_detects)
+             dist_iou = matching.iou_distance(track_pool_dict[cls_id], cls_detects)* dist_off
+             dist_iou = matching.fuse_score_three(dist_iou, dists, cls_detects)
+@@ -637,7 +637,7 @@
+                 )
+ 
+                 dist = np.sqrt(np.sum((center_pred - pred_off) ** 2))
+-                if dist <= 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   :
++                if dist <= 3 * gap:
+                     if len(cls_detects) > 0:
+                         iou_dist_1 = 1 - matching.iou_distance([track], cls_detects)
+                         min_dist_1 = iou_dist_1.max()
+@@ -723,6 +723,67 @@
+ 
+         return output_tracks_dict
+ 
++    def get_raw_detections(self, im_blob, img_0):
++        # Additive: detector forward + decode only, no tracking/association.
++        # Flat (boxes, scores, classes) lists across all classes, filtered at
++        # opt.conf_thres uniformly -- matches uavsched.py's dets[frame] format
++        # for direct change_label() compatibility. Does NOT touch
++        # past_id_feature/past_reg (calibration-only, must not pollute the
++        # real tracker's temporal buffers).
++        height, width = img_0.shape[0], img_0.shape[1]
++        net_height, net_width = im_blob.shape[2], im_blob.shape[3]
++        h_out = net_height // self.opt.down_ratio
++        w_out = net_width // self.opt.down_ratio
++
++        with torch.no_grad():
++            output = self.model.forward(im_blob)[-1]
++            hm = output['hm'].sigmoid_()
++            wh = output['wh']
++            reg = output['reg'] if self.opt.reg_offset else None
++            dets, inds, cls_inds_mask = mot_decode(heatmap=hm, wh=wh, reg=reg,
++                                                    num_classes=self.opt.num_classes,
++                                                    cat_spec_wh=self.opt.cat_spec_wh,
++                                                    K=self.opt.K)
++
++        dets = map2orig(dets, h_out, w_out, height, width, self.opt.num_classes)
++
++        all_boxes, all_scores, all_classes = [], [], []
++        for cls_id in range(self.opt.num_classes):
++            cls_dets = dets[cls_id]
++            remain_inds = cls_dets[:, 4] > self.opt.conf_thres
++            kept = cls_dets[remain_inds]
++            for row in kept:
++                all_boxes.append(row[:4].tolist())
++                all_scores.append(float(row[4]))
++                all_classes.append(cls_id)
++
++        return all_boxes, all_scores, all_classes
++
++    def update_tracking_skip(self, img_0):
++        """Additive, safe skip path -- does NOT touch update_tracking() at all.
++        Propagates existing tracks via the same MCTrack.multi_predict() Kalman
++        step already used in the real detect path, with no detector forward
++        pass and no association/lost/removed state transitions."""
++        self.frame_id += 1
++
++        if self.frame_id == 1:
++            MCTrack.init_count(self.opt.num_classes)
++
++        output_tracks_dict = defaultdict(list)
++
++        for cls_id in range(self.opt.num_classes):
++            activated_only = defaultdict(list)
++            for track in self.tracked_tracks_dict[cls_id]:
++                if track.is_activated:
++                    activated_only[cls_id].append(track)
++
++            MCTrack.multi_predict(self.lost_tracks_dict[cls_id])
++            MCTrack.multi_predict(activated_only[cls_id])
++
++            output_tracks_dict[cls_id] = [track for track in self.tracked_tracks_dict[cls_id] if track.is_activated]
++
++        return output_tracks_dict
++
+ def join_tracks(t_list_a, t_list_b):
+     """
+     join two track lists

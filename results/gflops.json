@@ -1,0 +1,11 @@
+{
+  "model": "AMOT dla_34",
+  "input_width": 1088,
+  "input_height": 608,
+  "gflops_per_frame": 181.83,
+  "gflops_naive_thop": 146.01,
+  "undercount_pct": 19.7,
+  "params": 20351510,
+  "n_dcn_layers": 16,
+  "note": "thop cannot see DCNv2 because DCN.forward calls dcn_v2_conv as a raw function; gflops_per_frame comes from a custom hook covering both the core deformable conv and conv_offset_mask."
+}
