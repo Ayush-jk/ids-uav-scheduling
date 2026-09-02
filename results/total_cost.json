@@ -1,0 +1,97 @@
+{
+  "hardware": "Tesla T4",
+  "sequences": [
+    "uav0000009_03358_v",
+    "uav0000073_00600_v",
+    "uav0000073_04464_v",
+    "uav0000077_00720_v",
+    "uav0000088_00290_v",
+    "uav0000119_02301_v",
+    "uav0000120_04775_v",
+    "uav0000161_00000_v",
+    "uav0000188_00000_v",
+    "uav0000201_00000_v",
+    "uav0000249_00001_v",
+    "uav0000249_02688_v",
+    "uav0000297_00000_v",
+    "uav0000297_02761_v",
+    "uav0000306_00230_v",
+    "uav0000355_00001_v",
+    "uav0000370_00001_v"
+  ],
+  "n_sequences": 17,
+  "methods": {
+    "IDS": "ids.scheduler.IDSScheduler, risk_thr=1.1 (matches ids_full_1.1)",
+    "EMO (published)": "consecutive reference, k=4, thr=0.85 (matches emoF_k4_0.85) -- paper baseline",
+    "EMO (strongest)": "last-detected reference, thr=0.78 (matches emo_0.78) -- supplementary check"
+  },
+  "dense_ms_per_frame": 140.51909031570165,
+  "dense_fps": 7.1164707781221646,
+  "dense_gflops": 181.83,
+  "summary": {
+    "IDS": {
+      "method": "ids",
+      "detect_frac": 0.5873398643556895,
+      "gflops": 106.79600753579503,
+      "t_detect_ms": 140.51909031570165,
+      "t_skip_ms": 1.7949656817585113,
+      "t_decide_ms": 38.810409752413065,
+      "ms_per_frame_total": 122.0835839795335,
+      "fps_end_to_end": 8.191109462904066,
+      "naive_speedup_vs_dense": 1.7025917372337696,
+      "real_speedup_vs_dense": 1.1510072504036148,
+      "pct_of_naive_speedup_realized": 21.492887320047007,
+      "accuracy": {
+        "MOTA": 42.823228077206224,
+        "IDF1": 60.357673998012096
+      },
+      "n_decisions_timed": 1967,
+      "n_detections_timed": 1172,
+      "tracks_per_frame_mean": 41.330452465683784,
+      "tracks_per_frame_max": 100
+    },
+    "EMO (published)": {
+      "method": "emof",
+      "detect_frac": 0.5923134890730972,
+      "gflops": 107.70036171816128,
+      "t_detect_ms": 139.50303807831693,
+      "t_skip_ms": 1.6428076588498493,
+      "t_decide_ms": 31.18353572352342,
+      "ms_per_frame_total": 114.48281746654895,
+      "fps_end_to_end": 8.734935269148078,
+      "naive_speedup_vs_dense": 1.688295165394402,
+      "real_speedup_vs_dense": 1.2274251579872264,
+      "pct_of_naive_speedup_realized": 33.041806687238434,
+      "accuracy": {
+        "MOTA": 41.16271066834519,
+        "IDF1": 55.822433093929305
+      },
+      "n_decisions_timed": 1964,
+      "n_detections_timed": 1213,
+      "tracks_per_frame_mean": 40.76272912423625,
+      "tracks_per_frame_max": 103
+    },
+    "EMO (strongest)": {
+      "method": "emo",
+      "detect_frac": 0.5995478522984174,
+      "gflops": 109.01578598342125,
+      "t_detect_ms": 139.6998315432465,
+      "t_skip_ms": 1.8037521057102714,
+      "t_decide_ms": 31.714712979176475,
+      "ms_per_frame_total": 116.19376335203356,
+      "fps_end_to_end": 8.606313894578737,
+      "naive_speedup_vs_dense": 1.6679235796882856,
+      "real_speedup_vs_dense": 1.2093513994375875,
+      "pct_of_naive_speedup_realized": 31.34361561771634,
+      "accuracy": {
+        "MOTA": 42.80667517543898,
+        "IDF1": 58.56488442493134
+      },
+      "n_decisions_timed": 1969,
+      "n_detections_timed": 1156,
+      "tracks_per_frame_mean": 40.70137125444388,
+      "tracks_per_frame_max": 100
+    }
+  },
+  "caveat": "This file is the matched-BUDGET diagnostic (C5/C6), not the headline. Wall-clock figures are specific to this Colab T4. See matched_idf1_total_cost.json for the accuracy-controlled comparison reported in the paper. decide() costs are pure CPU/OpenCV and were not CUDA-synchronised (no GPU op); detect()/skip() are synchronised before and after. All 17 sequences, ~100 timed decisions per (sequence, method) pair, 15-frame warmup discarded per sequence."
+}

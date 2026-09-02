@@ -1,0 +1,169 @@
+{
+  "primary": {
+    "baseline": "EMO (published)",
+    "targets": [
+      57.8,
+      58.6,
+      59.4,
+      60.3,
+      61.1
+    ],
+    "per_target": {
+      "57.8": {
+        "IDS": {
+          "detect_frac": 0.4808490897603315,
+          "MOTA": 39.10454778909704,
+          "ms_per_frame": 107.31074449220192,
+          "fps": 9.318731360331475
+        },
+        "EMO (published)": {
+          "detect_frac": 0.6840629062776953,
+          "MOTA": 42.31810437007459,
+          "ms_per_frame": 127.13141326322666,
+          "fps": 7.865876531471349
+        }
+      },
+      "58.6": {
+        "IDS": {
+          "detect_frac": 0.5084168687331176,
+          "MOTA": 40.02617579151071,
+          "ms_per_frame": 111.1350604983037,
+          "fps": 8.998060517682116
+        },
+        "EMO (published)": {
+          "detect_frac": 0.7211789874268886,
+          "MOTA": 42.78550446589238,
+          "ms_per_frame": 132.2482447627221,
+          "fps": 7.5615370305608645
+        }
+      },
+      "59.4": {
+        "IDS": {
+          "detect_frac": 0.5435028781082964,
+          "MOTA": 41.30529908294874,
+          "ms_per_frame": 116.0023364357737,
+          "fps": 8.62051602343082
+        },
+        "EMO (published)": {
+          "detect_frac": 0.7622386194130238,
+          "MOTA": 43.24998830590598,
+          "ms_per_frame": 137.90873508926921,
+          "fps": 7.25117230139696
+        }
+      },
+      "60.3": {
+        "IDS": {
+          "detect_frac": 0.5846998696780261,
+          "MOTA": 42.73181384440985,
+          "ms_per_frame": 121.71735302883638,
+          "fps": 8.215755396546353
+        },
+        "EMO (published)": {
+          "detect_frac": 0.857847034691742,
+          "MOTA": 43.73598925090604,
+          "ms_per_frame": 151.0893332496334,
+          "fps": 6.618600919680916
+        }
+      },
+      "61.1": {
+        "IDS": {
+          "detect_frac": 0.762,
+          "MOTA": 43.9,
+          "ms_per_frame": 146.31315840523627,
+          "fps": 6.834655275709037
+        },
+        "EMO (published)": {
+          "detect_frac": 0.9463587940239272,
+          "MOTA": 44.01505279511544,
+          "ms_per_frame": 163.29158478600087,
+          "fps": 6.124014298168113
+        }
+      }
+    }
+  },
+  "supplementary": {
+    "baseline": "EMO (strongest)",
+    "targets": [
+      57.8,
+      58.6,
+      59.4,
+      60.3,
+      61.1
+    ],
+    "per_target": {
+      "57.8": {
+        "IDS": {
+          "detect_frac": 0.4808490897603315,
+          "MOTA": 39.10454778909704,
+          "ms_per_frame": 107.31074449220192,
+          "fps": 9.318731360331475
+        },
+        "EMO (strongest)": {
+          "detect_frac": 0.552877064801705,
+          "MOTA": 42.08179751155056,
+          "ms_per_frame": 109.75804473197451,
+          "fps": 9.110949474746628
+        }
+      },
+      "58.6": {
+        "IDS": {
+          "detect_frac": 0.5084168687331176,
+          "MOTA": 40.02617579151071,
+          "ms_per_frame": 111.1350604983037,
+          "fps": 8.998060517682116
+        },
+        "EMO (strongest)": {
+          "detect_frac": 0.6033487242124287,
+          "MOTA": 42.83035661503138,
+          "ms_per_frame": 116.71788868741993,
+          "fps": 8.567666972438834
+        }
+      },
+      "59.4": {
+        "IDS": {
+          "detect_frac": 0.5435028781082964,
+          "MOTA": 41.30529908294874,
+          "ms_per_frame": 116.0023364357737,
+          "fps": 8.62051602343082
+        },
+        "EMO (strongest)": {
+          "detect_frac": 0.6899398600620836,
+          "MOTA": 43.369865127618006,
+          "ms_per_frame": 128.65846683513044,
+          "fps": 7.772516062090584
+        }
+      },
+      "60.3": {
+        "IDS": {
+          "detect_frac": 0.5846998696780261,
+          "MOTA": 42.73181384440985,
+          "ms_per_frame": 121.71735302883638,
+          "fps": 8.215755396546353
+        },
+        "EMO (strongest)": {
+          "detect_frac": 0.805149273882141,
+          "MOTA": 43.881360098040446,
+          "ms_per_frame": 144.54539331521306,
+          "fps": 6.918241924315636
+        }
+      },
+      "61.1": {
+        "IDS": {
+          "detect_frac": 0.762,
+          "MOTA": 43.9,
+          "ms_per_frame": 146.31315840523627,
+          "fps": 6.834655275709037
+        },
+        "EMO (strongest)": {
+          "detect_frac": 0.9257900212684111,
+          "MOTA": 44.11407198700731,
+          "ms_per_frame": 161.18127940019392,
+          "fps": 6.20419445559257
+        }
+      }
+    },
+    "note": "Not reported as the paper baseline; robustness check only."
+  },
+  "dense_ms_per_frame": 140.51909031570165,
+  "note": "Matched-IDF1 comparison: each method's own frontier is interpolated to the SAME target IDF1, then that method's own measured decision/detect/skip cost (from C5, pooled over all 17 sequences) is applied to get real ms/frame at that accuracy. The primary block (vs EMO published) is what the paper reports; the supplementary block (vs EMO strongest) is a robustness check only."
+}
