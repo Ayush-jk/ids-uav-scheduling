@@ -1,8 +1,7 @@
 {
   "trackeval_commit": "12c8791b303e0a0b50f753af204249e622d0281a",
   "trackeval_modified": false,
-  "gflops_source": "reused from 03_amot_gflops.ipynb (181.83) -- same dla_34 backbone and 1088x608 input as VisDrone; only the hm head channel count differs (10 -> 1), a negligible 1x1-conv cost, not remeasured",
-  "note": "Re-scoring of prediction files already produced by notebook 14 -- no tracker was re-run. detect_frac/MOTA/IDF1 are notebook 14's own values; HOTA/DetA/AssA/LocA/te_MOTA/te_IDF1 are from this TrackEval pass.",
+  "note": "Re-scoring of prediction files already on disk from notebooks 14/16/18 -- no tracker was re-run for this notebook. NCC is not a separate series: the NCC-based method is EMO's published configuration and is labelled \"EMO (published)\" throughout.",
   "runs": {
     "dense": {
       "HOTA": 53.34043706948896,
@@ -15,7 +14,7 @@
       "MOTA": 49.80258487676955,
       "IDF1": 72.29524887521258,
       "detect_frac": 1.0,
-      "gflops": 181.83
+      "family": "dense"
     },
     "emo_0.75": {
       "HOTA": 48.29285381267564,
@@ -28,7 +27,7 @@
       "MOTA": 47.204214651546174,
       "IDF1": 64.56309747338284,
       "detect_frac": 0.25355483828179237,
-      "gflops": 46.10387624477831
+      "family": "EMO (published)"
     },
     "emo_0.85": {
       "HOTA": 49.23728677317125,
@@ -41,7 +40,7 @@
       "MOTA": 48.371398567347015,
       "IDF1": 65.8256385868967,
       "detect_frac": 0.3391918071928858,
-      "gflops": 61.675246301882424
+      "family": "EMO (published)"
     },
     "emo_0.9": {
       "HOTA": 50.1140121735164,
@@ -54,7 +53,7 @@
       "MOTA": 49.36199421541422,
       "IDF1": 67.12290925163421,
       "detect_frac": 0.449277162479751,
-      "gflops": 81.69206645369313
+      "family": "EMO (published)"
     },
     "emo_0.95": {
       "HOTA": 52.681148419626524,
@@ -67,7 +66,72 @@
       "MOTA": 49.97125307269452,
       "IDF1": 71.298088408428,
       "detect_frac": 0.7831690188778444,
-      "gflops": 142.40362270255847
+      "family": "EMO (published)"
+    },
+    "emohog_0.7": {
+      "HOTA": 48.12539683285589,
+      "DetA": 44.12403014194992,
+      "AssA": 53.313016452025884,
+      "LocA": 77.63026575112582,
+      "te_MOTA": 46.84722474817105,
+      "te_IDF1": 64.16077981042011,
+      "te_IDSW": 749,
+      "MOTA": 46.89415850703713,
+      "IDF1": 64.17593579571795,
+      "detect_frac": 0.23810338673070178,
+      "family": "HOG"
+    },
+    "emohog_0.8": {
+      "HOTA": 50.724295439256686,
+      "DetA": 45.31692300770979,
+      "AssA": 57.54196559279606,
+      "LocA": 77.58821868789322,
+      "te_MOTA": 49.42535478988343,
+      "te_IDF1": 68.38228589375994,
+      "te_IDSW": 347,
+      "MOTA": 49.47228854874951,
+      "IDF1": 68.39812550760264,
+      "detect_frac": 0.47908434698576674,
+      "family": "HOG"
+    },
+    "emohog_0.85": {
+      "HOTA": 51.76428945570301,
+      "DetA": 45.63774966888005,
+      "AssA": 59.47849794727462,
+      "LocA": 77.6687872811182,
+      "te_MOTA": 49.66794365602248,
+      "te_IDF1": 70.43870238836016,
+      "te_IDSW": 285,
+      "MOTA": 49.716050758860206,
+      "IDF1": 70.45516798292851,
+      "detect_frac": 0.6833421149909725,
+      "family": "HOG"
+    },
+    "emohog_0.9": {
+      "HOTA": 52.974006678880436,
+      "DetA": 45.94779027971083,
+      "AssA": 61.92404248546317,
+      "LocA": 77.9132820797049,
+      "te_MOTA": 49.77941133332942,
+      "te_IDF1": 72.06251959080159,
+      "te_IDSW": 245,
+      "MOTA": 49.827225100174246,
+      "IDF1": 72.07925928142774,
+      "detect_frac": 0.8710897904189098,
+      "family": "HOG"
+    },
+    "emohog_0.95": {
+      "HOTA": 53.33669048064278,
+      "DetA": 46.04172892570881,
+      "AssA": 62.91188909820118,
+      "LocA": 78.03495799738863,
+      "te_MOTA": 49.77706464538612,
+      "te_IDF1": 72.2847538988295,
+      "te_IDSW": 239,
+      "MOTA": 49.82517174822385,
+      "IDF1": 72.30151111111111,
+      "detect_frac": 0.9820438814486996,
+      "family": "HOG"
     },
     "ids_full_0.3": {
       "HOTA": 53.33145864958367,
@@ -80,7 +144,7 @@
       "MOTA": 49.78498471719477,
       "IDF1": 72.28662768208606,
       "detect_frac": 0.9908527884788111,
-      "gflops": 180.16676252910224
+      "family": "IDS"
     },
     "ids_full_0.7": {
       "HOTA": 52.3555407806937,
@@ -93,7 +157,7 @@
       "MOTA": 50.14373463652737,
       "IDF1": 70.94749979776502,
       "detect_frac": 0.6589177872611436,
-      "gflops": 119.81102125769375
+      "family": "IDS"
     },
     "ids_full_1.1": {
       "HOTA": 51.96321346509245,
@@ -106,7 +170,7 @@
       "MOTA": 50.17013487588955,
       "IDF1": 70.40195877204091,
       "detect_frac": 0.5132689346935609,
-      "gflops": 93.3276903953302
+      "family": "IDS"
     },
     "ids_full_1.4": {
       "HOTA": 51.79178952860401,
@@ -119,7 +183,7 @@
       "MOTA": 49.89938575443084,
       "IDF1": 70.04049172687019,
       "detect_frac": 0.49923603764047303,
-      "gflops": 90.77608872416722
+      "family": "IDS"
     },
     "ids_full_1.8": {
       "HOTA": 51.853797806008096,
@@ -132,7 +196,7 @@
       "MOTA": 49.92402597783553,
       "IDF1": 70.12676476798624,
       "detect_frac": 0.49631317345775344,
-      "gflops": 90.24462432982331
+      "family": "IDS"
     },
     "ids_full_10.0": {
       "HOTA": 50.78799307742056,
@@ -145,7 +209,7 @@
       "MOTA": 48.632467601039586,
       "IDF1": 68.50886018315207,
       "detect_frac": 0.33402426904158494,
-      "gflops": 60.735632839831396
+      "family": "IDS"
     },
     "ids_full_2.3": {
       "HOTA": 51.833964800026635,
@@ -158,7 +222,7 @@
       "MOTA": 49.83250514804668,
       "IDF1": 69.97890024830095,
       "detect_frac": 0.48293742061636796,
-      "gflops": 87.81251119067419
+      "family": "IDS"
     },
     "ids_full_5.0": {
       "HOTA": 50.787609731394504,
@@ -171,7 +235,7 @@
       "MOTA": 48.6260142091955,
       "IDF1": 68.51216256107716,
       "detect_frac": 0.33408213941195536,
-      "gflops": 60.74615540927585
+      "family": "IDS"
     }
   }
 }
